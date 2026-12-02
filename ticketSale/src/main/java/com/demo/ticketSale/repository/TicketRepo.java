@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.DailySalesDTO;
+import com.demo.ticketSale.dto.DailySalesResponse;
 import com.demo.ticketSale.entity.Ticket;
 import com.demo.ticketSale.entity.enums.TicketStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -113,5 +113,5 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
             group by year(b.createdAt), month(b.createdAt), day(b.createdAt)
             order by year(b.createdAt), month(b.createdAt), day(b.createdAt)
             """)
-    List<DailySalesDTO> findDailySalesByTheatre(Long theatreId, TicketStatus status, Instant since);
+    List<DailySalesResponse> findDailySalesByTheatre(Long theatreId, TicketStatus status, Instant since);
 }

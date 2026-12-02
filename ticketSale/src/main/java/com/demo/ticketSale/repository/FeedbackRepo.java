@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.ShowRatingDTO;
+import com.demo.ticketSale.dto.ShowRatingResponse;
 import com.demo.ticketSale.entity.Feedback;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -34,5 +34,5 @@ public interface FeedbackRepo extends JpaRepository<Feedback, Long> {
             group by s.id, s.title
             order by s.title
             """)
-    List<ShowRatingDTO> findRatingsByTheatre(Long theatreId);
+    List<ShowRatingResponse> findRatingsByTheatre(Long theatreId);
 }

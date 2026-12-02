@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.PerformanceOccupancyDTO;
+import com.demo.ticketSale.dto.PerformanceOccupancyResponse;
 import com.demo.ticketSale.entity.PerformanceSeat;
 import com.demo.ticketSale.entity.enums.PerformanceStatus;
 import com.demo.ticketSale.entity.enums.SeatStatus;
@@ -81,6 +81,6 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
             group by p.id, s.title, p.startsAt
             order by p.startsAt desc
             """)
-    List<PerformanceOccupancyDTO> findOccupancyByTheatre(Long theatreId, PerformanceStatus performanceStatus,
-                                                         SeatStatus sold);
+    List<PerformanceOccupancyResponse> findOccupancyByTheatre(Long theatreId, PerformanceStatus performanceStatus,
+                                                              SeatStatus sold);
 }
