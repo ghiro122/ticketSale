@@ -7,7 +7,7 @@ import java.time.Instant;
 
 @Getter
 @AllArgsConstructor
-public class PerformanceOccupancyDTO {
+public class PerformanceOccupancyResponse {
 
     private final Long performanceId;
     private final String showTitle;

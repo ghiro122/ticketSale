@@ -5,7 +5,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class ShowRatingDTO {
+public class ShowRatingResponse {
     private final Long showId;
     private final String title;
     private final Double averageRating;

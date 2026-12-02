@@ -1,5 +1,6 @@
 package com.demo.ticketSale.dto.mapper;
 
+import com.demo.ticketSale.dto.LockResponse;
 import com.demo.ticketSale.dto.SeatResponse;
 import com.demo.ticketSale.entity.PerformanceSeat;
 import com.demo.ticketSale.entity.enums.SeatStatus;
@@ -7,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.List;
 
 @Component
 public class SeatMapper {
@@ -20,6 +22,13 @@ public class SeatMapper {
                 .number(performanceSeat.getSeat().getSeatNumber())
                 .accessible(performanceSeat.getSeat().isAccessible())
                 .status(effectiveStatus(performanceSeat, now))
+                .build();
+    }
+
+    public LockResponse toLockResponse(List<PerformanceSeat> seats, Instant lockedUntil, Instant now) {
+        return LockResponse.builder()
+                .seats(seats.stream().map(seat -> toResponse(seat, now)).toList())
+                .lockedUntil(lockedUntil)
                 .build();
     }
 
