@@ -1,4 +1,4 @@
-package com.demo.ticketSale.dto;
+package com.demo.ticketSale.dto.response;
 
 import com.demo.ticketSale.entity.enums.SeatStatus;
 import lombok.Builder;

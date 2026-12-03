@@ -1,4 +1,4 @@
-package com.demo.ticketSale.dto;
+package com.demo.ticketSale.dto.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

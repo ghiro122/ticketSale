@@ -1,4 +1,4 @@
-package com.demo.ticketSale.dto;
+package com.demo.ticketSale.dto.request;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
