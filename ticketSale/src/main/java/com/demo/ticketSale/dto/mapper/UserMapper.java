@@ -1,6 +1,6 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.UserResponse;
+import com.demo.ticketSale.dto.response.UserResponse;
 import com.demo.ticketSale.entity.AppUser;
 import org.springframework.stereotype.Component;
 
