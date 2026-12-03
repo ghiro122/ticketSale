@@ -1,11 +1,14 @@
 package com.demo.ticketSale.service.impl;
 
+import com.demo.ticketSale.dto.request.ChangePasswordRequest;
+import com.demo.ticketSale.dto.request.UpdateProfileRequest;
 import com.demo.ticketSale.dto.response.UserResponse;
 import com.demo.ticketSale.dto.mapper.UserMapper;
 import com.demo.ticketSale.entity.AppUser;
 import com.demo.ticketSale.exception.BusinessRuleException;
 import com.demo.ticketSale.exception.ResourceNotFoundException;
 import com.demo.ticketSale.repository.AppUserRepo;
+import com.demo.ticketSale.service.AccountService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;

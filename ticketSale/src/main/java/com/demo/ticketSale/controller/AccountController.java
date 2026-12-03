@@ -1,5 +1,7 @@
 package com.demo.ticketSale.controller;
 
+import com.demo.ticketSale.dto.request.ChangePasswordRequest;
+import com.demo.ticketSale.dto.request.UpdateProfileRequest;
 import com.demo.ticketSale.dto.response.UserResponse;
 import com.demo.ticketSale.security.AuthenticatedUser;
 import com.demo.ticketSale.service.AccountService;
