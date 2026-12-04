@@ -12,4 +12,6 @@ public interface HallRepo extends JpaRepository<Hall, Long> {
     Optional<Hall> findByIdAndTheatreId(Long id, Long theatreId);
 
     boolean existsByTheatreIdAndName(Long theatreId, String name);
+
+    boolean existsByTheatreIdAndNameAndIdNot(Long theatreId, String name, Long id);
 }
