@@ -1,6 +1,6 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.ShowResponse;
+import com.demo.ticketSale.dto.response.ShowResponse;
 import com.demo.ticketSale.entity.Performance;
 import com.demo.ticketSale.entity.TheatreShow;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,6 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.TicketResponse;
+import com.demo.ticketSale.dto.response.TicketResponse;
 import com.demo.ticketSale.entity.Performance;
 import com.demo.ticketSale.entity.PerformanceSeat;
 import com.demo.ticketSale.entity.Ticket;

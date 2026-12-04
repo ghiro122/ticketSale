@@ -1,6 +1,6 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.PerformanceResponse;
+import com.demo.ticketSale.dto.response.PerformanceResponse;
 import com.demo.ticketSale.entity.Performance;
 import org.springframework.stereotype.Component;
 

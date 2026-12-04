@@ -1,7 +1,7 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.FeedbackResponse;
-import com.demo.ticketSale.dto.ShowFeedbackResponse;
+import com.demo.ticketSale.dto.response.FeedbackResponse;
+import com.demo.ticketSale.dto.response.ShowFeedbackResponse;
 import com.demo.ticketSale.entity.Feedback;
 import org.springframework.stereotype.Component;
 

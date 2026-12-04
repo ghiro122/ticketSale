@@ -1,4 +1,4 @@
-package com.demo.ticketSale.dto;
+package com.demo.ticketSale.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.Builder;

@@ -1,10 +1,11 @@
 package com.demo.ticketSale.dto.mapper;
 
-import com.demo.ticketSale.dto.LockResponse;
-import com.demo.ticketSale.dto.SeatResponse;
+import com.demo.ticketSale.dto.response.HallSeatResponse;
+import com.demo.ticketSale.dto.response.LockResponse;
+import com.demo.ticketSale.dto.response.SeatResponse;
 import com.demo.ticketSale.entity.PerformanceSeat;
+import com.demo.ticketSale.entity.Seat;
 import com.demo.ticketSale.entity.enums.SeatStatus;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -36,5 +37,16 @@ public class SeatMapper {
         boolean expiredLock = performanceSeat.getStatus() == SeatStatus.LOCKED
                 && !performanceSeat.getLockedUntil().isAfter(now);
         return expiredLock ? SeatStatus.FREE : performanceSeat.getStatus();
+    }
+
+    // Mappa un posto fisico per la vista admin della sala
+    public HallSeatResponse toHallSeatResponse(Seat seat) {
+        return HallSeatResponse.builder()
+                .id(seat.getId())
+                .row(seat.getRowLabel())
+                .number(seat.getSeatNumber())
+                .accessible(seat.isAccessible())
+                .enabled(seat.isEnabled())
+                .build();
     }
 }
