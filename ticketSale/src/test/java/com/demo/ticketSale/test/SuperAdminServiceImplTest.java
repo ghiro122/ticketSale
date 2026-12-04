@@ -1,7 +1,19 @@
 package com.demo.ticketSale.test;
 
+import com.demo.ticketSale.dto.mapper.TheatreMapper;
 import com.demo.ticketSale.dto.mapper.UserMapper;
+import com.demo.ticketSale.dto.request.RegisterRequest;
+import com.demo.ticketSale.dto.request.TheatreRequest;
+import com.demo.ticketSale.dto.response.TheatreResponse;
+import com.demo.ticketSale.dto.response.UserResponse;
+import com.demo.ticketSale.entity.AppUser;
+import com.demo.ticketSale.entity.Theatre;
 import com.demo.ticketSale.entity.enums.Role;
+import com.demo.ticketSale.exception.DuplicateResourceException;
+import com.demo.ticketSale.exception.ResourceNotFoundException;
+import com.demo.ticketSale.repository.AppUserRepo;
+import com.demo.ticketSale.repository.TheatreRepo;
+import com.demo.ticketSale.service.impl.SuperAdminServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,10 +36,10 @@ import static org.mockito.Mockito.when;
 class SuperAdminServiceImplTest {
 
     @Mock
-    private TheatreRepository theatreRepository;
+    private TheatreRepo theatreRepository;
 
     @Mock
-    private AppUserRepository userRepository;
+    private AppUserRepo userRepository;
 
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(4);
 
