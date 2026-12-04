@@ -1,5 +1,7 @@
 package com.demo.ticketSale.controller;
 
+import com.demo.ticketSale.dto.request.LoginRequest;
+import com.demo.ticketSale.dto.request.RegisterRequest;
 import com.demo.ticketSale.dto.response.AuthResponse;
 import com.demo.ticketSale.dto.response.UserResponse;
 import com.demo.ticketSale.service.AuthService;

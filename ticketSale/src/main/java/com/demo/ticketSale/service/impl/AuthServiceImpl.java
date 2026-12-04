@@ -1,14 +1,18 @@
 package com.demo.ticketSale.service.impl;
 
+import com.demo.ticketSale.dto.request.LoginRequest;
+import com.demo.ticketSale.dto.request.RegisterRequest;
 import com.demo.ticketSale.dto.response.AuthResponse;
 import com.demo.ticketSale.dto.response.UserResponse;
 import com.demo.ticketSale.dto.mapper.UserMapper;
 import com.demo.ticketSale.entity.AppUser;
+import com.demo.ticketSale.entity.enums.Role;
 import com.demo.ticketSale.exception.DuplicateResourceException;
 import com.demo.ticketSale.repository.AppUserRepo;
 import com.demo.ticketSale.security.JwtService;
 import com.demo.ticketSale.security.JwtToken;
 import com.demo.ticketSale.service.AuthService;
+import com.demo.ticketSale.utils.EmailUtils;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -41,7 +45,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     @Transactional
     public UserResponse register(RegisterRequest request) {
-        String email = normalize(request.getEmail());
+        String email = EmailUtils.normalize(request.getEmail());
         if (userRepository.existsByEmail(email)) {
             throw new DuplicateResourceException("Email already registered");
         }
@@ -55,7 +59,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponse login(LoginRequest request) {
-        AppUser user = userRepository.findByEmail(normalize(request.getEmail())).orElse(null);
+        AppUser user = userRepository.findByEmail(EmailUtils.normalize(request.getEmail())).orElse(null);
         if (user == null) {
             passwordEncoder.matches(request.getPassword(), dummyHash);
             throw new BadCredentialsException(INVALID_CREDENTIALS);
@@ -71,8 +75,4 @@ public class AuthServiceImpl implements AuthService {
                 .build();
     }
 
-    // Le email si confrontano sempre in minuscolo e senza spazi ai bordi
-    private String normalize(String email) {
-        return email.trim().toLowerCase(Locale.ROOT);
-    }
 }
