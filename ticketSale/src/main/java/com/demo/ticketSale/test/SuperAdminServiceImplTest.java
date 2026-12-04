@@ -1,6 +1,7 @@
 package com.demo.ticketSale.test;
 
 import com.demo.ticketSale.dto.mapper.UserMapper;
+import com.demo.ticketSale.entity.enums.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
