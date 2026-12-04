@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.DailySalesResponse;
+import com.demo.ticketSale.dto.response.DailySalesResponse;
 import com.demo.ticketSale.entity.Ticket;
 import com.demo.ticketSale.entity.enums.TicketStatus;
 import org.springframework.data.jpa.repository.JpaRepository;

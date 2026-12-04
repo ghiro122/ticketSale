@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.PerformanceOccupancyResponse;
+import com.demo.ticketSale.dto.response.PerformanceOccupancyResponse;
 import com.demo.ticketSale.entity.PerformanceSeat;
 import com.demo.ticketSale.entity.enums.PerformanceStatus;
 import com.demo.ticketSale.entity.enums.SeatStatus;

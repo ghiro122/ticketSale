@@ -1,6 +1,6 @@
 package com.demo.ticketSale.repository;
 
-import com.demo.ticketSale.dto.ShowRatingResponse;
+import com.demo.ticketSale.dto.response.ShowRatingResponse;
 import com.demo.ticketSale.entity.Feedback;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
