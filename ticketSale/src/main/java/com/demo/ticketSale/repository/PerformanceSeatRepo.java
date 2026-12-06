@@ -30,6 +30,7 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
               join fetch ps.seat
             where ps.performance.id = :performanceId
               and ps.seat.id in :seatIds
+            order by ps.id
             """)
     List<PerformanceSeat> findByPerformanceIdAndSeatIds(Long performanceId, Collection<Long> seatIds);
 
@@ -88,4 +89,6 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
     @Modifying
     @Query("delete from PerformanceSeat ps where ps.performance.id = :performanceId")
     void deleteByPerformanceId(Long performanceId);
+
+
 }
