@@ -57,7 +57,7 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
     int releaseExpiredLocks(SeatStatus free, SeatStatus locked, Instant now);
 
 
-    @Modifying
+    @Modifying(flushAutomatically = true)
     @Query(value = """
             insert into performance_seat (performance_id, seat_id)
             select :performanceId, s.id
@@ -83,4 +83,9 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
             """)
     List<PerformanceOccupancyResponse> findOccupancyByTheatre(Long theatreId, PerformanceStatus performanceStatus,
                                                               SeatStatus sold);
+
+    // Cancella in blocco i posti di una replica, senza caricarli uno per uno
+    @Modifying
+    @Query("delete from PerformanceSeat ps where ps.performance.id = :performanceId")
+    void deleteByPerformanceId(Long performanceId);
 }

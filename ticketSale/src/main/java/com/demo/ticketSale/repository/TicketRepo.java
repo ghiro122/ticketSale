@@ -114,4 +114,7 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
             order by year(b.createdAt), month(b.createdAt), day(b.createdAt)
             """)
     List<DailySalesResponse> findDailySalesByTheatre(Long theatreId, TicketStatus status, Instant since);
+
+    // True se per la replica esiste almeno un biglietto, in qualunque stato
+    boolean existsByPerformanceSeatPerformanceId(Long performanceId);
 }
