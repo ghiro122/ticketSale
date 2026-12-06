@@ -79,6 +79,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         log.error("Unexpected error", ex);
         return ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected error");
     }
+    @ExceptionHandler(LockExpiredException.class)
+    public ProblemDetail handleLockExpired(LockExpiredException ex) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+    }
 
     // Errori di validazione: 400 con la mappa campo -> messaggio
     @Override

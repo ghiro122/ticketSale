@@ -50,7 +50,7 @@ public class SeatLockServiceImpl implements SeatLockService {
         }
         Performance performance = performanceRepository.findById(performanceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Performance not found"));
-        if (performance.getStatus() != PerformanceStatus.SCHEDULED || !performance.getStartsAt().isAfter(now)) {
+        if (!performance.isOpenForBooking(now)) {
             throw new BusinessRuleException("Performance is not open for booking");
         }
 

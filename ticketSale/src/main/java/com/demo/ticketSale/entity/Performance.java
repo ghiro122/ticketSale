@@ -47,4 +47,9 @@ public class Performance {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private PerformanceStatus status = PerformanceStatus.SCHEDULED;
+
+    // True se la replica è in programma e non è ancora iniziata
+    public boolean isOpenForBooking(Instant now) {
+        return status == PerformanceStatus.SCHEDULED && startsAt.isAfter(now);
+    }
 }
