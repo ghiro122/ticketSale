@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ticketSale-db
+    environment:
+      POSTGRES_DB: ticketSale
+      POSTGRES_USER: ticketSale
+      POSTGRES_PASSWORD: ticketSale
+    ports:
+      - "5432:5432"
+    volumes:
+      - ticketSale-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ticketSale -d ticketSale"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ticketSale-data:
