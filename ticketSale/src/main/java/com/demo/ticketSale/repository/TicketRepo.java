@@ -100,7 +100,7 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
             """)
     Optional<BigDecimal> sumPriceByTheatre(Long theatreId, TicketStatus status);
 
-    
+
     // dashboard, ticket venduti ogni giorno da (since), se non ci sono vendite non ritorna
     @Query("""
             select new it.stagepass.ticketing.dto.DailySalesDto(
@@ -117,4 +117,10 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
 
     // True se per la replica esiste almeno un biglietto, in qualunque stato
     boolean existsByPerformanceSeatPerformanceId(Long performanceId);
+
+    // Biglietti di una replica con prenotazione e posto già caricati
+    @Query("select t from Ticket t join fetch t.booking join fetch t.performanceSeat ps "
+            + "where ps.performance.id = :performanceId and t.status = :status")
+    List<Ticket> findDetailedByPerformanceIdAndStatus(@Param("performanceId") Long performanceId,
+                                                      @Param("status") TicketStatus status);
 }

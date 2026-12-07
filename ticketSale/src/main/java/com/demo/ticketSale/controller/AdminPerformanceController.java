@@ -3,6 +3,7 @@ package com.demo.ticketSale.controller;
 import com.demo.ticketSale.dto.request.PerformanceRequest;
 import com.demo.ticketSale.dto.response.PerformanceResponse;
 import com.demo.ticketSale.security.AuthenticatedUser;
+import com.demo.ticketSale.service.PerformanceCancellationService;
 import com.demo.ticketSale.service.PerformanceService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ import java.util.List;
 public class AdminPerformanceController {
 
     private final PerformanceService performanceService;
+    private final PerformanceCancellationService performanceCancellationService;
 
     @GetMapping
     public List<PerformanceResponse> list(@AuthenticationPrincipal AuthenticatedUser admin) {
@@ -56,5 +58,10 @@ public class AdminPerformanceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal AuthenticatedUser admin, @PathVariable Long id) {
         performanceService.deletePerformance(admin, id);
+    }
+
+    @PostMapping("/{id}/cancel")
+    public PerformanceResponse cancel(@AuthenticationPrincipal AuthenticatedUser admin, @PathVariable Long id) {
+        return performanceCancellationService.cancel(admin, id);
     }
 }

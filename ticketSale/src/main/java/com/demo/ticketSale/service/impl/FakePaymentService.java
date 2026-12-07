@@ -17,4 +17,9 @@ public class FakePaymentService implements PaymentService {
     public boolean charge(Long userId, BigDecimal amount) {
         return !failing;
     }
+
+    @Override
+    public void refund(Long userId, BigDecimal amount) {
+        // il rimborso simulato non deve fare nulla
+    }
 }

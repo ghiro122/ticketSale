@@ -5,9 +5,7 @@ import com.demo.ticketSale.security.AuthenticatedUser;
 import com.demo.ticketSale.service.TicketService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +19,10 @@ public class TicketController {
     @GetMapping("/me/tickets")
     public List<TicketResponse> listTickets(@AuthenticationPrincipal AuthenticatedUser user) {
         return ticketService.listTickets(user.getId());
+    }
+
+    @PostMapping("/tickets/{id}/cancel")
+    public TicketResponse cancelTicket(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable Long id) {
+        return ticketService.cancelTicket(user.getId(), id);
     }
 }
