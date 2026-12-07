@@ -10,8 +10,8 @@ import java.time.Instant;
 public class FeedbackResponse {
 
     private final Long id;
-    private final String authorName;
-    private final int rating;
+    private final Integer rating;
     private final String comment;
+    private final String authorName;
     private final Instant createdAt;
 }

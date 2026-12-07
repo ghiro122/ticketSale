@@ -26,7 +26,7 @@ public interface FeedbackRepo extends JpaRepository<Feedback, Long> {
 
     // DTO per la dashboard
     @Query("""
-            select new it.stagepass.ticketing.dto.ShowRatingDto(
+            select new com.demo.ticketSale.dto.response.ShowRatingResponse(
                        s.id, s.title, avg(f.rating), count(f.id))
             from TheatreShow s
               left join Feedback f on f.show = s

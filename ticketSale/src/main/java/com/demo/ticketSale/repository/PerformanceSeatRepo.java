@@ -70,7 +70,7 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
 
     // dashboard, totale e seat venduti per ogni performanc
     @Query("""
-            select new it.stagepass.ticketing.dto.PerformanceOccupancyDto(
+            select new com.demo.ticketSale.dto.response.PerformanceOccupancyResponse(
                                    p.id, s.title, p.startsAt,
                                    count(ps.id),
                                    count(case when ps.status = :sold then 1 end))

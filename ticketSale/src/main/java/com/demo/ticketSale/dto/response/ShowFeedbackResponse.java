@@ -9,8 +9,8 @@ import java.util.List;
 @Builder
 public class ShowFeedbackResponse {
 
-    // null se show non ha feedback
+    // Null se lo spettacolo non ha ancora recensioni
     private final Double averageRating;
-    private final int feedbackCount;
-    private final List<FeedbackResponse> feedback;
+    private final long totalCount;
+    private final List<FeedbackResponse> feedbacks;
 }

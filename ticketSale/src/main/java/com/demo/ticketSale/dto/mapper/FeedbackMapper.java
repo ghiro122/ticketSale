@@ -9,21 +9,29 @@ import java.util.List;
 
 @Component
 public class FeedbackMapper {
+
     public FeedbackResponse toResponse(Feedback feedback) {
         return FeedbackResponse.builder()
                 .id(feedback.getId())
-                .authorName(feedback.getUser().getFullName())
                 .rating(feedback.getRating())
                 .comment(feedback.getComment())
+                .authorName(displayName(feedback.getUser().getFullName()))
                 .createdAt(feedback.getCreatedAt())
                 .build();
     }
 
-    public ShowFeedbackResponse toShowFeedbackResponse(Double averageRating, List<Feedback> feedback) {
+    public ShowFeedbackResponse toShowResponse(Double averageRating, List<Feedback> feedbacks) {
         return ShowFeedbackResponse.builder()
                 .averageRating(averageRating)
-                .feedbackCount(feedback.size())
-                .feedback(feedback.stream().map(this::toResponse).toList())
+                .totalCount(feedbacks.size())
+                .feedbacks(feedbacks.stream().map(this::toResponse).toList())
                 .build();
+    }
+
+    // Nell'elenco pubblico mostro solo il nome di battesimo
+    private String displayName(String fullName) {
+        String trimmed = fullName.trim();
+        int space = trimmed.indexOf(' ');
+        return space < 0 ? trimmed : trimmed.substring(0, space);
     }
 }

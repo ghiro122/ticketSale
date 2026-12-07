@@ -104,8 +104,7 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
 
     // dashboard, ticket venduti ogni giorno da (since), se non ci sono vendite non ritorna
     @Query("""
-            select new it.stagepass.ticketing.dto.DailySalesDto(
-                                   year(b.createdAt), month(b.createdAt), day(b.createdAt), count(t.id))
+            select new s(year(b.createdAt), month(b.createdAt), day(b.createdAt), count(t.id))
             from Ticket t
               join t.booking b
             where t.status = :status
@@ -124,4 +123,13 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
             + "where ps.performance.id = :performanceId and t.status = :status")
     List<Ticket> findDetailedByPerformanceIdAndStatus(@Param("performanceId") Long performanceId,
                                                       @Param("status") TicketStatus status);
+
+    @Query("select count(t) > 0 from Ticket t "
+            + "where t.booking.user.id = :userId "
+            + "and t.status = com.demo.ticketSale.entity.enums.TicketStatus.VALID "
+            + "and t.performanceSeat.performance.show.id = :showId "
+            + "and t.performanceSeat.performance.startsAt < :now")
+    boolean existsAttendedByUser(@Param("userId") Long userId,
+                                 @Param("showId") Long showId,
+                                 @Param("now") Instant now);
 }
