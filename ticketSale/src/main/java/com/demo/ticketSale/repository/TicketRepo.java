@@ -5,6 +5,7 @@ import com.demo.ticketSale.entity.Ticket;
 import com.demo.ticketSale.entity.enums.TicketStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.Instant;
