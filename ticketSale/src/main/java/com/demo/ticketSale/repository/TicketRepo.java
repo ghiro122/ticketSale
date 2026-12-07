@@ -94,26 +94,23 @@ public interface TicketRepo extends JpaRepository<Ticket, Long> {
 
 
     // dashboard, revenue di un theatre dai biglietti con certo status. vuoto se none
-    @Query("""
-            select sum(t.price) from Ticket t
-            where t.status = :status
-              and t.performanceSeat.performance.show.theatre.id = :theatreId
-            """)
-    Optional<BigDecimal> sumPriceByTheatre(Long theatreId, TicketStatus status);
+    @Query("select sum(t.price) from Ticket t "
+            + "where t.status = com.demo.ticketSale.entity.enums.TicketStatus.VALID "
+            + "and t.performanceSeat.performance.show.theatre.id = :theatreId")
+    Optional<BigDecimal> sumPriceByTheatre(@Param("theatreId") Long theatreId);
 
 
-    // dashboard, ticket venduti ogni giorno da (since), se non ci sono vendite non ritorna
-    @Query("""
-            select new s(year(b.createdAt), month(b.createdAt), day(b.createdAt), count(t.id))
-            from Ticket t
-              join t.booking b
-            where t.status = :status
-              and b.createdAt >= :since
-              and t.performanceSeat.performance.show.theatre.id = :theatreId
-            group by year(b.createdAt), month(b.createdAt), day(b.createdAt)
-            order by year(b.createdAt), month(b.createdAt), day(b.createdAt)
-            """)
-    List<DailySalesResponse> findDailySalesByTheatre(Long theatreId, TicketStatus status, Instant since);
+    // Biglietti validi venduti per giorno di acquisto, a partire dall'istante indicato
+    @Query("select new com.demo.ticketSale.dto.response.DailySalesResponse("
+            + "year(b.createdAt), month(b.createdAt), day(b.createdAt), count(t)) "
+            + "from Ticket t join t.booking b "
+            + "where t.status = it.stagepass.ticketing.entity.enums.TicketStatus.VALID "
+            + "and t.performanceSeat.performance.show.theatre.id = :theatreId "
+            + "and b.createdAt >= :since "
+            + "group by year(b.createdAt), month(b.createdAt), day(b.createdAt) "
+            + "order by year(b.createdAt), month(b.createdAt), day(b.createdAt)")
+    List<DailySalesResponse> findDailySalesByTheatre(@Param("theatreId") Long theatreId,
+                                                     @Param("since") Instant since);
 
     // True se per la replica esiste almeno un biglietto, in qualunque stato
     boolean existsByPerformanceSeatPerformanceId(Long performanceId);

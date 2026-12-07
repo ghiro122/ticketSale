@@ -11,8 +11,7 @@ public class DailySalesResponse {
 
     // Usato dalla query della dashboard, che raggruppa per anno, mese e giorno
     public DailySalesResponse(Integer year, Integer month, Integer day, Long ticketsSold) {
-        this.date = LocalDate.of(year, month, day);
-        this.ticketsSold = ticketsSold;
+        this(LocalDate.of(year, month, day), ticketsSold);
     }
 
     // Usato dal service per i giorni senza vendite

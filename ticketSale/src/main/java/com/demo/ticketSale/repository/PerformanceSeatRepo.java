@@ -7,6 +7,7 @@ import com.demo.ticketSale.entity.enums.SeatStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.Collection;
@@ -68,22 +69,16 @@ public interface PerformanceSeatRepo extends JpaRepository<PerformanceSeat, Long
     int createForPerformance(Long performanceId, Long hallId);
 
 
-    // dashboard, totale e seat venduti per ogni performanc
-    @Query("""
-            select new com.demo.ticketSale.dto.response.PerformanceOccupancyResponse(
-                                   p.id, s.title, p.startsAt,
-                                   count(ps.id),
-                                   count(case when ps.status = :sold then 1 end))
-            from Performance p
-              join p.show s
-              left join PerformanceSeat ps on ps.performance = p
-            where s.theatre.id = :theatreId
-              and p.status = :performanceStatus
-            group by p.id, s.title, p.startsAt
-            order by p.startsAt desc
-            """)
-    List<PerformanceOccupancyResponse> findOccupancyByTheatre(Long theatreId, PerformanceStatus performanceStatus,
-                                                              SeatStatus sold);
+    // Posti totali e venduti per ogni replica in programma del teatro
+    @Query("select new com.demo.ticketSale.dto.response.PerformanceOccupancyResponse("
+            + "p.id, s.title, p.startsAt, count(ps), "
+            + "sum(case when ps.status = it.stagepass.ticketing.entity.enums.SeatStatus.SOLD then 1 else 0 end)) "
+            + "from PerformanceSeat ps join ps.performance p join p.show s "
+            + "where s.theatre.id = :theatreId "
+            + "and p.status = it.stagepass.ticketing.entity.enums.PerformanceStatus.SCHEDULED "
+            + "group by p.id, s.title, p.startsAt "
+            + "order by p.startsAt")
+    List<PerformanceOccupancyResponse> findOccupancyByTheatre(@Param("theatreId") Long theatreId);
 
     // Cancella in blocco i posti di una replica, senza caricarli uno per uno
     @Modifying
